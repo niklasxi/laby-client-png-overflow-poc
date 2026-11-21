@@ -25,7 +25,7 @@ The source of untrusted data is the PNG downloaded for a chat image. The relevan
 ## Proof of concept and observations
 
 1. `poc/fixture.png` is the input. SHA-256: `2438c07a3461838ef892ffa341269e7d24a9e6a7f93de49101335fcda5aadf81`.
-2. `poc/generate_png.mjs` recreates the input. `poc/verify_png.mjs` checks the PNG structure, CRCs, and decompressed byte count.
+2. `poc/generate_png.c` recreates the input using zlib. `poc/verify_png.c` checks the PNG structure, CRCs, and decompressed byte count.
 3. `poc/decode_stb.c` exercises an explicitly selected upstream `stb_image.h` in a standalone process, with 16-bit or 8-bit RGBA output. Its results must be attributed to the header revision used.
 4. The observed Laby Client crashes are summarized in [sanitized crash observations](../evidence/crash-observations.md). Both report `EXCEPTION_ACCESS_VIOLATION (0xc0000005)` and `lwjgl_stb.dll+0x5d77` as the problematic frame. Those logs were kept out of the repository because they contain local runtime details and command-line secrets.
 
