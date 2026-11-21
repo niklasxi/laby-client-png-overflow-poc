@@ -1,0 +1,5 @@
+poc/generated.png
+poc/decode_stb.exe
+poc/decode_stb
+vendor/stb_image.h
+*.stackdump
