@@ -1,5 +1,9 @@
 poc/generated.png
 poc/decode_stb.exe
 poc/decode_stb
+poc/generate_png.exe
+poc/generate_png
+poc/verify_png.exe
+poc/verify_png
 vendor/stb_image.h
 *.stackdump

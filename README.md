@@ -9,19 +9,21 @@ This repository records a native image-decoder crash observed while opening a PN
 | Path | Purpose |
 | --- | --- |
 | `poc/fixture.png` | 23,171 × 23,171, 16-bit grayscale PNG; SHA-256 `2438c07a3461838ef892ffa341269e7d24a9e6a7f93de49101335fcda5aadf81` |
-| `poc/generate_png.mjs` | Recreates the fixture without holding the decoded pixels in memory |
-| `poc/verify_png.mjs` | Checks PNG chunks, CRCs, dimensions, and decompressed row bytes |
+| `poc/generate_png.c` | Recreates the fixture without holding the decoded pixels in memory |
+| `poc/verify_png.c` | Checks PNG chunks, CRCs, dimensions, and decompressed row bytes |
 | `poc/decode_stb.c` | Standalone native decoder harness for a pinned vulnerable `stb_image.h` |
 | `evidence/crash-observations.md` | Sanitized observations from two local JVM fatal-error logs |
 | `docs/technical-report.md` | Affected path, mechanism, impact, and evidence limits |
 
 ## Reproduce the input
 
-Requires Node.js with `zlib.crc32` support (tested with Node 24.20.0). In PowerShell, from this repository:
+Requires a C compiler and the C zlib development library. Tested with GCC 14.2.0 on Windows. In PowerShell, from this repository:
 
 ```powershell
-node .\poc\verify_png.mjs .\poc\fixture.png
-node .\poc\generate_png.mjs .\poc\generated.png
+gcc -std=c11 -O2 -Wall -Wextra .\poc\verify_png.c -lz -o .\poc\verify_png.exe
+gcc -std=c11 -O2 -Wall -Wextra .\poc\generate_png.c -lz -o .\poc\generate_png.exe
+.\poc\verify_png.exe .\poc\fixture.png
+.\poc\generate_png.exe .\poc\generated.png
 Get-FileHash -Algorithm SHA256 .\poc\fixture.png, .\poc\generated.png
 ```
 
