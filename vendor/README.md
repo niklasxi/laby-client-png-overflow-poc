@@ -1,1 +1,0 @@
-Place a selected upstream `stb_image.h` here to build `poc/decode_stb.c`. Record its commit and SHA-256 with your test result. The repository intentionally does not imply that the upstream header is byte-identical to Laby Client's bundled `lwjgl_stb.dll`.
