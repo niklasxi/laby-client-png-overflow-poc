@@ -1,4 +1,5 @@
-# Laby Client PNG decoder crash: local reproduction
+# Laby Client PNG decoder crash (heap memory overflow): local reproduction 
+# Note: Fixed
 
 This repository records a native image-decoder crash observed while opening a PNG through Laby Client. It includes the exact PNG fixture, a deterministic generator, a PNG integrity checker, a standalone `stb_image` decoder harness, and a [technical report](docs/technical-report.md).
 
@@ -46,6 +47,3 @@ The `16` mode requests 16-bit RGBA, matching the upstream issue's conversion. Mo
 
 Static inspection identified this application path: `LabyChat image attachment → HttpTextureLoader → NativeImage.read → STBImage.nstbi_load_from_memory → lwjgl_stb.dll`. Two fatal-error logs from the Minecraft 1.21.10 instance show the downstream image-loader and native-decoder frames. They support a client crash on the image decode path, but the exact image URL and input hash were not logged. To check a particular Laby Client build, use only a controlled sender and recipient account, open the attachment on your own test client, and save the crash log and build information. A successful crash in a new build must be recorded as a separate observation.
 
-## Disclosure notes
-
-Treat the fixture as crash-capable test data. Share it with maintainers through their preferred private reporting channel until they decide how to handle disclosure. The report uses no CVE identifier; none was verified for this specific PNG issue.
